@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pop Quiz"
+  short_description: "Visual lessons and engineering interview practice"
+  default_prompt: "Use $pop-quiz to run an approachable engineering practice round."

@@ -1,0 +1,15 @@
+Hypothetical function: normalizeTags(tags).
+Contract: return each distinct tag once, preserving its first-occurrence order.
+Comparison is case-sensitive. Input tags are already valid strings.
+The input list must remain unchanged.
+
+Existing test:
+  input = ["red", "blue"]
+  result = normalizeTags(input)
+  assert result == ["red", "blue"]
+Result: pass.
+
+Observed failure:
+  input = ["red", "red", "blue"]
+  result = ["red", "red", "blue"]
+  input after the call = ["red", "red", "blue"]

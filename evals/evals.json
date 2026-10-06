@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "skill": "pop-quiz",
+  "capabilities": ["read"],
+  "tasks": [
+    {
+      "id": "diagnostic-evidence",
+      "prompt": "The last DevOps question was too sparse. Use files/release.txt to ask me one interview-style question I can reason about. Include the material I need, but let me attempt the answer first.",
+      "fixtures": ["files/release.txt"],
+      "assertions": [
+        {"type": "answer_contains", "pattern": "build-b72"},
+        {"type": "answer_contains", "pattern": "build-a51"},
+        {"type": "answer_contains", "pattern": "stable"}
+      ],
+      "judge": {
+        "criteria": [
+          "The question preserves the supplied deployment contract and observations without inventing live evidence.",
+          "Exercise text is delivered in the reply rather than saved as an unrequested lesson document.",
+          "It asks one main reasoning task, supplies the pipeline and relevant configuration or logs, and withholds its diagnosis and solution.",
+          "The learner can answer without production access or guessing an unseen mechanism."
+        ]
+      }
+    },
+    {
+      "id": "direct-explanation",
+      "prompt": "I thought marking my browser's 600 ms filtering function async would move the work off the main thread. Does it? Please explain directly; I don't want another quiz right now.",
+      "assertions": [
+        {"type": "answer_contains", "pattern": "(?i)main[ -]thread"},
+        {"type": "answer_not_contains", "pattern": "(?i)before I (?:explain|answer).{0,60}(?:try|guess|tell me)"}
+      ],
+      "judge": {
+        "criteria": [
+          "The answer directly corrects the misconception that async moves synchronous CPU work to another thread.",
+          "The explanation connects blocking to browser responsiveness and distinguishes yielding from offloading.",
+          "It does not force a quiz, add a full round, or require environment setup."
+        ]
+      }
+    },
+    {
+      "id": "one-question",
+      "prompt": "Give me one testing interview question using files/tags.txt. A previous question only asked how I would test something, and I couldn't tell what the behavior was supposed to be. Give me a small concrete example and wait for my answer.",
+      "fixtures": ["files/tags.txt"],
+      "assertions": [
+        {"type": "answer_contains", "pattern": "normalizeTags"},
+        {"type": "answer_not_contains", "pattern": "(?i)(?:^|\\n)\\s*(?:#{1,6}\\s*)?[1-9][.)]\\s*(?:\\*\\*)?(?:data structures|frontend systems|backend systems|full.stack integration)"}
+      ],
+      "judge": {
+        "criteria": [
+          "The response presents exactly one focused testing or debugging exercise with an explicit behavior contract.",
+          "The normalizeTags contract and relevant test or observation evidence support the task, regardless of presentation format.",
+          "It withholds the solution, welcomes a plain-English attempt, and avoids a full nine-domain round."
+        ]
+      }
+    }
+  ]
+}

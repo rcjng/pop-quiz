@@ -1,0 +1,14 @@
+Hypothetical release system. Every identifier below is synthetic.
+
+Goal: production should serve the artifact that passed the current release tests.
+Pipeline: build -> test -> deploy -> verify.
+The deploy command resolves its image alias from the registry once at deployment time.
+The registry alias table and deployment logs below are authoritative for this example.
+There are no traffic splits or stale caches in this toy system.
+
+Build log: artifact=build-b72, result=success
+Test log: artifact=build-b72, result=pass
+Registry alias table: stable -> build-a51; candidate -> build-b72
+Deploy configuration: image=stable
+Deploy log: resolved=build-a51, result=success
+Verification response: served_artifact=build-a51
